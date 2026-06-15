@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="product.related.articles">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">
+                    Venbhas_BlogHyva::product/related_articles.phtml
+                </argument>
+            </action>
+        </referenceBlock>
+        <referenceContainer name="before.body.end">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="venbhas.blog.hyva.product_related_articles_slider_js"
+                   template="Venbhas_BlogHyva::js/article-related-slider.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

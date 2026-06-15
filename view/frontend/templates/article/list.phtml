@@ -1,0 +1,54 @@
+<?php
+/**
+ * @var $block \Venbhas\Blog\Block\Frontend\Article\ListBlock
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Venbhas\BlogHyva\ViewModel\TimeAgo $timeAgo
+ */
+
+/** @var \Venbhas\BlogHyva\ViewModel\TimeAgo $timeAgo */
+$timeAgo = $block->getData('time_ago');
+
+$articles   = $block->getArticles();
+$categories = $block->getCategories();
+?>
+
+<div class="venbhas-article-wrapper">
+    <div class="article-layout">
+        <div class="article-content">
+            <?php if ($articles->getSize()): ?>
+                <?= $block->getToolbarHtml() ?>
+                <ul class="article-list">
+                    <?php foreach ($articles as $article): ?>
+                        <?php
+                        $updatedAt = $article->getUpdatedAt();
+                        $formattedDate = $block->formatDate(
+                            $updatedAt,
+                            \IntlDateFormatter::MEDIUM,
+                            true
+                        );
+                        ?>
+                        <li class="article-item">
+                            <?php $articleUrl = $block->getArticleUrl((string) $article->getUrlKey()); ?>
+                            <a href="<?= $escaper->escapeUrl($articleUrl) ?>">
+                                <?= $escaper->escapeHtml($article->getTitle()) ?>
+                            </a>
+
+                            <span class="article-updated"
+                                  title="<?= $escaper->escapeHtmlAttr($formattedDate) ?>">
+                                <?= $escaper->escapeHtml(__('Last updated %1 ago', $timeAgo->format($updatedAt))) ?>
+                            </span>
+                            <?php if ($article->getShortDescription()): ?>
+                                <div class="article-short-description">
+                                    <?= /* @noEscape */ $article->getShortDescription() ?>
+                                </div>
+                            <?php endif; ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+                <?= $block->getBottomToolbarHtml() ?>
+            <?php else: ?>
+                <p><?= $escaper->escapeHtml(__('No articles yet.')) ?></p>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>

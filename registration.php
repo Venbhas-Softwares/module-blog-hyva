@@ -1,4 +1,7 @@
 <?php
+/**
+ * Venbhas Blog Hyvä storefront integration
+ */
 
 use Magento\Framework\Component\ComponentRegistrar;
 
