@@ -14,5 +14,12 @@
                    name="venbhas.blog.hyva.article_related_slider_js"
                    template="Venbhas_BlogHyva::js/article-related-slider.phtml"/>
         </referenceContainer>
+        <referenceBlock name="article_category_list_toolbar">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">
+                    Venbhas_BlogHyva::article/list/toolbar.phtml
+                </argument>
+            </action>
+        </referenceBlock>
     </body>
 </page>
