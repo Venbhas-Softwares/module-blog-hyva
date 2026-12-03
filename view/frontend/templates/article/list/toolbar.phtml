@@ -1,0 +1,42 @@
+<?php
+/**
+ * Hyvä-compatible article list toolbar.
+ *
+ * @var $block \Venbhas\Blog\Block\Frontend\Article\Toolbar
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<?php if ($block->getCollection() && $block->getCollection()->getSize()): ?>
+    <div class="toolbar toolbar-products">
+        <?php if ($block->getIsBottom()): ?>
+            <?= /* @noEscape */ $block->getPagerHtml() ?>
+            <?= /* @noEscape */ $block->getLimiterHtml() ?>
+        <?php else: ?>
+            <?= /* @noEscape */ $block->getAmountHtml() ?>
+            <?php if ($block->isExpanded()): ?>
+                <div class="toolbar-sorter sorter"
+                     x-data
+                     aria-label="<?= $escaper->escapeHtmlAttr(__('Sort articles')) ?>">
+                    <label class="sorter-label" for="article-sorter">
+                        <?= $escaper->escapeHtml(__('Sort By')) ?>
+                    </label>
+                    <select id="article-sorter"
+                            class="sorter-options"
+                            aria-label="<?= $escaper->escapeHtmlAttr(__('Sort articles')) ?>"
+                            @change="window.location.href = $event.target.value">
+                        <?php foreach ($block->getAvailableOrders() as $_key => $_order): ?>
+                            <option value="<?= $escaper->escapeUrl($block->getPagerUrl([
+                                'order' => $_key,
+                                'limit' => $block->getLimit(),
+                                'p' => 1
+                            ])) ?>"
+                                <?php if ($block->isOrderCurrent($_key)): ?>selected="selected"<?php endif; ?>>
+                                <?= $escaper->escapeHtml($_order) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            <?php endif; ?>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

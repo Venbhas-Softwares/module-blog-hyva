@@ -13,6 +13,8 @@
 
 This module provides Hyvä-compatible frontend templates and Alpine.js components for `Venbhas_Blog`. It replaces the default Luma/Knockout templates with lightweight Tailwind CSS + Alpine.js equivalents that work with Hyvä's Content Security Policy.
 
+The article-list toolbar uses a Hyvä/Alpine sorter instead of Magento's `data-mage-init` `productListToolbarForm` widget. This is required because Hyvä does not load the Luma RequireJS/jQuery toolbar widget. The sorter keeps the selected order, page limit, and resets pagination to page 1 when the sort changes.
+
 ---
 
 ## Requirements
